@@ -1,0 +1,42 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='420' viewBox='0 0 760 420' font-family='Helvetica, Arial, sans-serif'>
+<title>PCF8574 backpack pins</title>
+<rect width='760' height='420' fill='white'/>
+<text x='380.0' y='30' font-size='16' text-anchor='middle' font-weight='bold' fill='#222'>How a backpack connects the PCF8574 to the display (the default i2c-pins)</text>
+<rect x='60' y='60' width='180' height='300' rx='6' fill='#263238' stroke='#000' stroke-width='1.5'/>
+<text x='150' y='86' font-size='15' text-anchor='middle' font-weight='bold' fill='white'>PCF8574</text>
+<rect x='500' y='60' width='200' height='300' rx='6' fill='#e8f5e9' stroke='#2e7d32' stroke-width='1.5'/>
+<text x='600' y='86' font-size='15' text-anchor='middle' font-weight='bold' fill='#222'>HD44780 display</text>
+<text x='228' y='125' font-size='13' text-anchor='end' font-weight='bold' fill='white'>P0</text>
+<line x1='240' y1='120' x2='500' y2='120' stroke='#6a1b9a' stroke-width='3' stroke-linecap='round'/>
+<text x='512' y='125' font-size='13' text-anchor='start' font-weight='bold' fill='#222'>RS (pin 4)</text>
+<text x='370' y='114' font-size='12' text-anchor='middle' font-weight='normal' fill='#333'>"rs" : 0</text>
+<text x='228' y='155' font-size='13' text-anchor='end' font-weight='bold' fill='white'>P1</text>
+<line x1='240' y1='150' x2='500' y2='150' stroke='#6a1b9a' stroke-width='3' stroke-linecap='round'/>
+<text x='512' y='155' font-size='13' text-anchor='start' font-weight='bold' fill='#222'>RW (pin 5)</text>
+<text x='370' y='144' font-size='12' text-anchor='middle' font-weight='normal' fill='#333'>"rw" : 1</text>
+<text x='228' y='185' font-size='13' text-anchor='end' font-weight='bold' fill='white'>P2</text>
+<line x1='240' y1='180' x2='500' y2='180' stroke='#6a1b9a' stroke-width='3' stroke-linecap='round'/>
+<text x='512' y='185' font-size='13' text-anchor='start' font-weight='bold' fill='#222'>E (pin 6)</text>
+<text x='370' y='174' font-size='12' text-anchor='middle' font-weight='normal' fill='#333'>"e" : 2</text>
+<text x='228' y='215' font-size='13' text-anchor='end' font-weight='bold' fill='white'>P3</text>
+<line x1='240' y1='210' x2='500' y2='210' stroke='#c2185b' stroke-width='3' stroke-linecap='round'/>
+<text x='512' y='215' font-size='13' text-anchor='start' font-weight='bold' fill='#222'>backlight transistor (K)</text>
+<text x='370' y='204' font-size='12' text-anchor='middle' font-weight='normal' fill='#333'>"backlight" : 3</text>
+<text x='228' y='245' font-size='13' text-anchor='end' font-weight='bold' fill='white'>P4</text>
+<line x1='240' y1='240' x2='500' y2='240' stroke='#1565c0' stroke-width='3' stroke-linecap='round'/>
+<text x='512' y='245' font-size='13' text-anchor='start' font-weight='bold' fill='#222'>D4 (pin 11)</text>
+<text x='370' y='234' font-size='12' text-anchor='middle' font-weight='normal' fill='#333'>"d4" : 4</text>
+<text x='228' y='275' font-size='13' text-anchor='end' font-weight='bold' fill='white'>P5</text>
+<line x1='240' y1='270' x2='500' y2='270' stroke='#1565c0' stroke-width='3' stroke-linecap='round'/>
+<text x='512' y='275' font-size='13' text-anchor='start' font-weight='bold' fill='#222'>D5 (pin 12)</text>
+<text x='370' y='264' font-size='12' text-anchor='middle' font-weight='normal' fill='#333'>"d5" : 5</text>
+<text x='228' y='305' font-size='13' text-anchor='end' font-weight='bold' fill='white'>P6</text>
+<line x1='240' y1='300' x2='500' y2='300' stroke='#1565c0' stroke-width='3' stroke-linecap='round'/>
+<text x='512' y='305' font-size='13' text-anchor='start' font-weight='bold' fill='#222'>D6 (pin 13)</text>
+<text x='370' y='294' font-size='12' text-anchor='middle' font-weight='normal' fill='#333'>"d6" : 6</text>
+<text x='228' y='335' font-size='13' text-anchor='end' font-weight='bold' fill='white'>P7</text>
+<line x1='240' y1='330' x2='500' y2='330' stroke='#1565c0' stroke-width='3' stroke-linecap='round'/>
+<text x='512' y='335' font-size='13' text-anchor='start' font-weight='bold' fill='#222'>D7 (pin 14)</text>
+<text x='370' y='324' font-size='12' text-anchor='middle' font-weight='normal' fill='#333'>"d7" : 7</text>
+<text x='380.0' y='390' font-size='12' text-anchor='middle' font-weight='normal' fill='#555'>Most backpacks are wired like this. If yours is not, set the PCF8574 pin of each signal in "i2c-pins".</text>
+</svg>

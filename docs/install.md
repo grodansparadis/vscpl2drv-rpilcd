@@ -22,6 +22,12 @@ The driver is installed to */var/lib/vscp/drivers/level2/libvscpl2drv-rpilcd.so*
 
 Most displays are sold with an I2C backpack: a small board with a PCF8574 (or PCF8574A) on the back of the display, with four pins (GND, VCC, SDA, SCL) and a contrast potentiometer.
 
+![I2C backpack wiring](images/lcd-i2c-wiring.svg)
+
+The pins on the Raspberry Pi header:
+
+![Raspberry Pi header pins used by the display](images/lcd-pi-header.svg)
+
 1. Turn on I2C: `sudo raspi-config`, *Interface Options*, *I2C*, or `dtparam=i2c_arm=on` in */boot/firmware/config.txt* (*/boot/config.txt* on older systems), and reboot.
 2. Connect the backpack: GND to pin 6, VCC to pin 2 (5 V), SDA to pin 3 (GPIO 2), SCL to pin 5 (GPIO 3).
 3. Look for it: `sudo apt install i2c-tools` and `i2cdetect -y 1`. A PCF8574 is at 0x20-0x27 (usually 0x27), a PCF8574A at 0x38-0x3F (usually 0x3F).
@@ -32,6 +38,8 @@ With `"i2c-bus" : "auto"` and `"i2c-address" : "auto"` (the defaults) the driver
 
 Some backpacks wire the PCF8574 to the display in another order. If the display shows nothing or blocks, set `i2c-pins` (see [Configure the driver](./configure.md#i2c)).
 
+![How a backpack connects the PCF8574 to the display](images/lcd-backpack-pins.svg)
+
 `/dev/i2c-*` belongs to the group **i2c** on Raspberry Pi OS. The user that runs the driver (the *vscp* user for the VSCP daemon) must be a member of it:
 
 ```bash
@@ -41,6 +49,11 @@ sudo usermod -aG i2c vscp
 ## GPIO display (4-bit)
 
 Without a backpack the display is connected to six GPIO pins. The sample configuration uses these (the same as many tutorials):
+
+![Four-bit GPIO wiring](images/lcd-gpio-wiring.svg)
+
+See the header picture under [I2C display](#i2c-display) for where the pins are.
+
 
 | LCD pin | Signal | Raspberry Pi |
 |---------|--------|--------------|

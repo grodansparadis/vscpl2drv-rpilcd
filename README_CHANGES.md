@@ -7,6 +7,8 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Docs: wiring diagrams for the I2C backpack, the 4-bit GPIO connection, the Raspberry Pi header pins and the backpack's PCF8574 pins.
+- Test: the screen checks wait for a slow computer (the CI failed now and then).
 - Fix: VSCPRead failed at once with a timeout of four seconds or more (vscp_sem_wait refuses such waits); it now waits in parts.
 - Fix: 32-bit builds (armhf) use 64-bit file offsets, so listing a folder with large inode numbers does not fail.
 

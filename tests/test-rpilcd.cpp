@@ -122,10 +122,19 @@ show(const std::vector<std::string> &s)
 static void
 expectScreen(const std::vector<std::string> &want, const std::string &what, int waitMs = 250)
 {
+  // After the wait the screen is read until it is right, for at most 1.5 s
+  // more: a busy computer (CI) can be slow to draw
   std::vector<std::string> got = screen(waitMs);
-  bool ok                      = (got.size() >= want.size());
-  for (size_t i = 0; ok && (i < want.size()); i++) {
-    ok = (got[i] == want[i]);
+  bool ok                      = false;
+  for (int n = 0; n <= 60; n++) {
+    ok = (got.size() >= want.size());
+    for (size_t i = 0; ok && (i < want.size()); i++) {
+      ok = (got[i] == want[i]);
+    }
+    if (ok || (60 == n)) {
+      break;
+    }
+    got = screen(25);
   }
   if (!ok) {
     printf("%s", show(got).c_str());
@@ -233,8 +242,8 @@ main(int argc, char *argv[])
     "\"variables\" : [ { \"name\" : \"temp\", \"class\" : 10, \"type\" : 6, \"sensor-index\" : 1 }, " +
     "{ \"name\" : \"count\", \"class\" : 20, \"type\" : 11, \"value\" : \"data\", \"offset\" : 3, \"data-type\" : \"uint16\" }, " +
     "{ \"name\" : \"msg\", \"class\" : 20, \"type\" : 12, \"value\" : \"text\", \"offset\" : 3, \"initial\" : \"none\" } ], " +
-    "\"pages\" : [ { \"time\" : 0.8, \"rows\" : [ \"T={temp:.1f}{temp.unit}\", \"n={count} {msg:>8}\" ] }, " +
-    "{ \"time\" : 0.8, \"rows\" : [ \"Page 2\" ] } ], " +
+    "\"pages\" : [ { \"time\" : 1.5, \"rows\" : [ \"T={temp:.1f}{temp.unit}\", \"n={count} {msg:>8}\" ] }, " +
+    "{ \"time\" : 1.5, \"rows\" : [ \"Page 2\" ] } ], " +
     "\"actions\" : [ { \"class\" : 20, \"type\" : 3, \"action\" : \"text\", \"row\" : 1, \"column\" : 0, " +
     "\"text\" : \"On {index} z{zone} d3={data[3]}\" }, " +
     "{ \"class\" : 20, \"type\" : 4, \"index\" : 2, \"action\" : \"backlight-toggle\" }, " +
@@ -253,8 +262,8 @@ main(int argc, char *argv[])
     expectScreen({ "T=21.5\xDF" "C            ", "n=300    hello      " },
                  "Variables: measurement of sensor 1 only (not sensor 0), uint16 300 and text", 150);
 
-    expectScreen({ "Page 2              ", E20 }, "The next page after its time", 800);
-    expectScreen({ "T=21.5\xDF" "C            ", "n=300    hello      " }, "... and back to page 1", 800);
+    expectScreen({ "Page 2              ", E20 }, "The next page after its time", 1500);
+    expectScreen({ "T=21.5\xDF" "C            ", "n=300    hello      " }, "... and back to page 1", 1500);
 
     send(h, VSCP_CLASS1_INFORMATION, VSCP_TYPE_INFORMATION_ON, { 4, 5, 6, 77 });
     expectScreen({ "T=21.5\xDF" "C            ", "On 4 z5 d3=77       " }, "Action: text with {index}, {zone} and {data[3]}", 100);
