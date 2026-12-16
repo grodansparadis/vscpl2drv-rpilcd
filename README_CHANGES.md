@@ -7,6 +7,14 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- The driver is rewritten for Linux on the Raspberry Pi (32-bit and 64-bit) and other Linux computers, without wiringPi/pigpio.
+- HD44780 displays over I2C with a PCF8574/PCF8574A backpack (bus and address found by the driver, configurable backpack wiring), or in 4-bit mode on GPIO lines through the kernel's GPIO character device.
+- CLASS1.DISPLAY events: Clear Display, Position cursor, Write Display, Write and Show Display Buffer with %pnnn parameters (Set Display Buffer Parameter), %t and %d escapes, Show Text and Set LED (backlight on, off, blink). CLASS2.LEVEL1.DISPLAY with the driver's GUID.
+- Variables from any event (measurements with unit, numbers and text from the data), pages of templates with formats, time and date, and actions (clear, text, backlight, display, pages).
+- UTF-8 text with the display's own characters, and custom characters.
+- JSON configuration (the old XML configuration is gone), spdlog logging, a simulated display that writes its screen to a file.
+- CMake build with the VSCP code, spdlog and nlohmann/json fetched by CMake (the vscp submodule is gone), Debian packages for amd64, arm64 and armhf, and a test with the simulated display.
+- docsify manual with a PDF, and a man page.
 - The vscp submodule (vscp) points to the latest vscp master (d75d4f5c6)
 - Added submodule (1d23421)
 - Transfered from main repository (a9c5b15)

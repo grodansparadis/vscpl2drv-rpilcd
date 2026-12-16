@@ -1,0 +1,42 @@
+{
+    "debug" : false,
+    "write" : false,
+    "rx-filter" : "0,0,0,-,0,0,0,-",
+    "max-queue-size" : 32000,
+    "interface" : "i2c",
+    "i2c-bus" : "auto",
+    "i2c-address" : "auto",
+    "i2c-pins" : { "rs" : 0, "rw" : 1, "e" : 2, "backlight" : 3, "d4" : 4, "d5" : 5, "d6" : 6, "d7" : 7 },
+    "gpio-chip" : "auto",
+    "gpio-pins" : { "rs" : 25, "e" : 24, "d4" : 23, "d5" : 17, "d6" : 18, "d7" : 22, "backlight" : -1 },
+    "backlight-active-low" : false,
+    "rows" : 2,
+    "columns" : 16,
+    "zone" : 0,
+    "subzone" : 0,
+    "backlight" : true,
+    "cursor" : "off",
+    "backlight-index" : 0,
+    "start-text" : "VSCP rpilcd\nwaiting...",
+    "display-events" : true,
+    "page-hold" : 10,
+    "custom-chars" : [],
+    "variables" : [
+      { "name" : "temp", "class" : 10, "type" : 6, "sensor-index" : 0, "value" : "measurement" }
+    ],
+    "pages" : [
+      { "time" : 5, "rows" : [ "Temp {temp:5.1f}{temp.unit}", "{date:%d %b}  {time:%H:%M}" ] }
+    ],
+    "actions" : [],
+    "logging" : {
+      "console-enable-log": false,
+      "console-log-level" : "info",
+      "console-pattern" : "[vscpl2drv-rpilcd %c] [%^%l%$] %v",
+      "file-enable-log": true,
+      "file-log-level" : "info",
+      "file-pattern" : "[vscpl2drv-rpilcd %c] [%^%l%$] %v",
+      "file-path" : "/var/log/vscp/vscpl2drv-rpilcd.log",
+      "file-max-size" : 5242880,
+      "file-max-files" : 7
+    }
+}
