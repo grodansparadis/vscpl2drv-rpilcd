@@ -7,6 +7,10 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v2026.12.3-alpha - 2026-12-16
+
+First alpha of the rewritten driver: tested with simulated hardware only, not yet on a Raspberry Pi with real hardware.
+
 - The driver is rewritten for Linux on the Raspberry Pi (32-bit and 64-bit) and other Linux computers, without wiringPi/pigpio.
 - HD44780 displays over I2C with a PCF8574/PCF8574A backpack (bus and address found by the driver, configurable backpack wiring), or in 4-bit mode on GPIO lines through the kernel's GPIO character device.
 - CLASS1.DISPLAY events: Clear Display, Position cursor, Write Display, Write and Show Display Buffer with %pnnn parameters (Set Display Buffer Parameter), %t and %d escapes, Show Text and Set LED (backlight on, off, blink). CLASS2.LEVEL1.DISPLAY with the driver's GUID.
