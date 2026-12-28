@@ -8,6 +8,8 @@
 
 <img src="./logo.png" width="100">
 
+**Documentation:** <https://grodansparadis.github.io/vscpl2drv-rpilcd/>
+
   * **Available for**: Linux (Raspberry Pi 32-bit and 64-bit, and other Linux computers with I2C or GPIO)
   * **Driver**: libvscpl2drv-rpilcd.so
 
